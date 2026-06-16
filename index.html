@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pos Final - Harta Karun Penegak</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:700px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+button{
+    background:#2c3e50;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin:15px 0;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+}
+
+.error{
+    color:red;
+    font-weight:bold;
+}
+
+.treasure{
+    font-size:42px;
+    font-weight:bold;
+    color:#d4a017;
+}
+
+.big{
+    font-size:60px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+
+<h2>🏁 POS FINAL</h2>
+
+<p>Selamat.</p>
+
+<p>
+Kalian telah berhasil menyelesaikan seluruh perjalanan.
+</p>
+
+<p>
+Jejak yang kalian ikuti membawa kalian hingga ke titik terakhir.
+</p>
+
+<p>
+Namun perjalanan ini belum benar-benar berakhir.
+</p>
+
+<p>
+Masih ada satu tantangan terakhir yang harus diselesaikan untuk membuka Harta Karun Penegak.
+</p>
+
+<button onclick="nextPage(2)">Lanjut</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+
+<h2>🧭 TANTANGAN AWAL</h2>
+
+<p>
+Temui penjaga yang berada di sekitar lokasi ini.
+</p>
+
+<p>
+Penjaga akan memberikan instruksi terakhir sebelum kalian dapat melanjutkan.
+</p>
+
+<button onclick="nextPage(3)">
+Saya Sudah Menemui Penjaga
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+
+<h2>🔑 VERIFIKASI</h2>
+
+<p>
+Masukkan kode yang diberikan penjaga.
+</p>
+
+<input type="text" id="kodeFinal" placeholder="Masukkan kode">
+
+<br>
+
+<button onclick="cekKodeFinal()">
+Verifikasi
+</button>
+
+<p id="hasilKode"></p>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+
+<div class="treasure">
+💎 KUNCI MEMBUKA HARTA KARUN 💎
+</div>
+
+<br>
+
+<p>
+Perjalanan telah membawa kalian hingga ke sini.
+</p>
+
+<p>
+Namun peti harta karun tidak dapat dibuka begitu saja.
+</p>
+
+<p>
+Tiga pelajaran dari perjalanan sebelumnya harus disusun kembali.
+</p>
+
+<p>
+Gunakan seluruh petunjuk yang telah kalian peroleh.
+</p>
+
+<button onclick="nextPage(5)">
+Lanjut
+</button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+
+<h2>📝 KALIMAT 1</h2>
+
+<p>
+Sebuah kelompok akan menjadi kuat ketika setiap anggotanya mengutamakan
+</p>
+
+<input type="text" id="jawaban1">
+
+<p>
+daripada kepentingan pribadi.
+</p>
+
+<button onclick="cek1()">
+Lanjut
+</button>
+
+<p id="hasil1"></p>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+
+<h2>📝 KALIMAT 2</h2>
+
+<p>
+Tantangan bukan alasan untuk berhenti karena seorang Pramuka selalu
+</p>
+
+<input type="text" id="jawaban2">
+
+<p>
+dalam menghadapi masalah.
+</p>
+
+<button onclick="cek2()">
+Lanjut
+</button>
+
+<p id="hasil2"></p>
+
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+
+<h2>📝 KALIMAT 3</h2>
+
+<p>
+Seorang penegak dipercaya bukan karena janjinya,
+akan tetapi karena sikap
+</p>
+
+<input type="text" id="jawaban3">
+
+<p>
+yang ditunjukkan dalam setiap tugas.
+</p>
+
+<button onclick="cek3()">
+Selesaikan
+</button>
+
+<p id="hasil3"></p>
+
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+
+<div class="big">
+🎉 SELAMAT 🎉
+</div>
+
+<br>
+
+<p style="font-size:22px;">
+Kalian berhasil membuka Harta Karun Penegak.
+</p>
+
+<button onclick="nextPage(9)">
+Lanjut
+</button>
+
+</div>
+
+<!-- PAGE 9 -->
+<div class="page" id="p9">
+
+<h2>🏆 MISI SELESAI</h2>
+
+<p>
+Harta karun telah berhasil ditemukan.
+</p>
+
+<p>
+Sebagai tanda bahwa perjalanan kalian telah selesai,
+harta karun telah dikirim menuju tempat peristirahatan.
+</p>
+
+<p>
+Kembalilah ke tempat peristirahatan untuk mengklaim hadiah yang telah disiapkan.
+</p>
+
+<br>
+
+<p>
+Perjalanan ini bukan hanya tentang menemukan petunjuk.
+</p>
+
+<p>
+Kalian telah belajar tentang kerja sama,
+pantang menyerah,
+dan tanggung jawab.
+</p>
+
+<p>
+Nilai-nilai tersebut jauh lebih berharga daripada harta karun apa pun.
+</p>
+
+<br>
+
+<p>
+Terima kasih atas semangat,
+usaha,
+dan kerja sama yang telah kalian tunjukkan.
+</p>
+
+<p>
+Sampai bertemu pada petualangan berikutnya.
+</p>
+
+<h3>
+⚜️ SALAM PRAMUKA ⚜️
+</h3>
+
+</div>
+
+</div>
+
+<script>
+
+function nextPage(page){
+
+document.querySelectorAll('.page').forEach(function(el){
+el.classList.remove('active');
+});
+
+document.getElementById('p'+page).classList.add('active');
+
+}
+
+function cekKodeFinal(){
+
+let kode =
+document.getElementById('kodeFinal')
+.value
+.trim();
+
+if(kode === "1029384756"){
+
+document.getElementById('hasilKode').innerHTML =
+'<span class="success">✅ Kode benar.</span>';
+
+setTimeout(function(){
+nextPage(4);
+},1000);
+
+}else{
+
+document.getElementById('hasilKode').innerHTML =
+'<span class="error">❌ Kode tidak valid.</span>';
+
+}
+
+}
+
+function cek1(){
+
+let j =
+document.getElementById('jawaban1')
+.value
+.toLowerCase()
+.trim();
+
+if(
+j === "kerja sama" ||
+j === "kerjasama"
+){
+
+nextPage(6);
+
+}else{
+
+document.getElementById('hasil1').innerHTML =
+'<span class="error">❌ Jawaban belum tepat.</span>';
+
+}
+
+}
+
+function cek2(){
+
+let j =
+document.getElementById('jawaban2')
+.value
+.toLowerCase()
+.trim();
+
+if(j === "pantang menyerah"){
+
+nextPage(7);
+
+}else{
+
+document.getElementById('hasil2').innerHTML =
+'<span class="error">❌ Jawaban belum tepat.</span>';
+
+}
+
+}
+
+function cek3(){
+
+let j =
+document.getElementById('jawaban3')
+.value
+.toLowerCase()
+.trim();
+
+if(j === "tanggung jawab"){
+
+nextPage(8);
+
+}else{
+
+document.getElementById('hasil3').innerHTML =
+'<span class="error">❌ Jawaban belum tepat.</span>';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
